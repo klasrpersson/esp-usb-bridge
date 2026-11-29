@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: 2026 ext_io contributors
+# SPDX-FileCopyrightText: 2026 Klas Persson Signell
 # SPDX-License-Identifier: Apache-2.0
 """Read and drive the bridge's extension pins.
 

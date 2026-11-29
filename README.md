@@ -1,5 +1,10 @@
 # ESP USB Bridge
 
+> **Modified version.** This is a fork of
+> [espressif/esp-usb-bridge](https://github.com/espressif/esp-usb-bridge), modified in 2026
+> by Klas Persson Signell to add [Extension IO](#extension-io): access to the bridge's spare
+> GPIOs over USB. It is not an official Espressif release.
+
 The ESP USB Bridge is an [ESP-IDF](https://github.com/espressif/esp-idf) project utilizing an ESP32-S2 or an ESP32-S3 chip to create a bridge between a computer (PC) and a target microcontroller (MCU). It can serve as a replacement for USB-to-UART chips (e.g. CP210x) or a debugger.
 
 This project is universal and can be used with various hardware setups. For detailed hardware setup requirements, please refer to the [Development Board](#development-board) section. However, if you own an ESP-Prog2, you can use the following link to try to flash it using ESP Launchpad.
@@ -150,6 +155,10 @@ idf.py uf2
 ## License
 
 The code in this project Copyright 2020-2022 Espressif Systems (Shanghai) Co Ltd., and is licensed under the Apache License Version 2.0. The copy of the license can be found in the [LICENSE](LICENSE) file.
+
+The changes in this fork are Copyright 2026 Klas Persson Signell and are licensed under the
+same license. Files changed from the original carry an `SPDX-FileContributor` line or a
+"Modified" comment.
 
 ## Contributing
 

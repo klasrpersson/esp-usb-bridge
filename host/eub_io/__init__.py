@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: 2026 ext_io contributors
+# SPDX-FileCopyrightText: 2026 Klas Persson Signell
 # SPDX-License-Identifier: Apache-2.0
 """Read and drive the extension pins of an ESP USB Bridge (e.g. an ESP-Prog-2) over USB.
 

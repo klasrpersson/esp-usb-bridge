@@ -1,4 +1,5 @@
 pytest
 pyserial
 esptool
+# Modified 2026 by Klas Persson Signell: pyusb for test_target_ext_io.py
 pyusb

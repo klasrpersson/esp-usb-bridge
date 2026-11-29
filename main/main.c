@@ -1,5 +1,6 @@
 /*
  * SPDX-FileCopyrightText: 2020-2026 Espressif Systems (Shanghai) CO LTD
+ * SPDX-FileContributor: 2026 Klas Persson Signell
  *
  * SPDX-License-Identifier: Apache-2.0
  */

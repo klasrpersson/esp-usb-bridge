@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: 2026 ext_io contributors
+# SPDX-FileCopyrightText: 2026 Klas Persson Signell
 # SPDX-License-Identifier: Apache-2.0
 """Tests of the host library against a simulated bridge (no hardware needed)."""
 
