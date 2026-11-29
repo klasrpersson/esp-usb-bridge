@@ -1,5 +1,10 @@
 # ESP USB Bridge
 
+> **Modified version.** This is a fork of
+> [espressif/esp-usb-bridge](https://github.com/espressif/esp-usb-bridge), modified in 2026
+> by Klas Persson Signell to add [Extension IO](#extension-io): access to the bridge's spare
+> GPIOs over USB. It is not an official Espressif release.
+
 The ESP USB Bridge is an [ESP-IDF](https://github.com/espressif/esp-idf) project utilizing an ESP32-S2 or an ESP32-S3 chip to create a bridge between a computer (PC) and a target microcontroller (MCU). It can serve as a replacement for USB-to-UART chips (e.g. CP210x) or a debugger.
 
 This project is universal and can be used with various hardware setups. For detailed hardware setup requirements, please refer to the [Development Board](#development-board) section. However, if you own an ESP-Prog2, you can use the following link to try to flash it using ESP Launchpad.
@@ -120,6 +125,22 @@ Make sure to replace `target.cfg` with the actual target config file.
 
 Currently, the ESP USB bridge supports only USB-bulk transfers as a backend. The HID backend is not supported.
 
+## Extension IO
+
+The host can read, drive and measure spare GPIOs of the bridge, for example the ESP-Prog-2's
+extension header J2, while the serial bridge is in use. This is meant for test fixtures:
+pressing a button on the target, checking a supply voltage, or watching a signal. It uses
+vendor control requests on endpoint 0, so no USB interface is added. It is on by default
+in the ESP-Prog-2 configuration; elsewhere, enable it under *Extension IO over USB* in
+menuconfig and list the GPIOs. The Python library and command line are in [host/](host/README.md):
+
+```bash
+pip install -e "host[serial]"
+eub-io info
+eub-io output EXT5 0 --open-drain
+eub-io adc EXT6
+```
+
 ## Mass Storage Device
 
 A mass storage device will show up in the PC connected to the ESP USB bridge. This can be accessed as any other USB storage disk. Binaries built in [the UF2 format](https://github.com/microsoft/uf2) can be copied to this disk and the bridge MCU will flash the target MCU accordingly.
@@ -134,6 +155,10 @@ idf.py uf2
 ## License
 
 The code in this project Copyright 2020-2022 Espressif Systems (Shanghai) Co Ltd., and is licensed under the Apache License Version 2.0. The copy of the license can be found in the [LICENSE](LICENSE) file.
+
+The changes in this fork are Copyright 2026 Klas Persson Signell and are licensed under the
+same license. Files changed from the original carry an `SPDX-FileContributor` line or a
+"Modified" comment.
 
 ## Contributing
 

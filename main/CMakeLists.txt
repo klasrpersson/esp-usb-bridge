@@ -1,4 +1,6 @@
-set(dependencies "tinyusb" "esp_timer" "usb" "util" "serial_handler" "debug_probe" "esp_ringbuf")
+# Modified 2026 by Klas Persson Signell: adds the ext_io component.
+
+set(dependencies "tinyusb" "esp_timer" "usb" "util" "serial_handler" "debug_probe" "esp_ringbuf" "ext_io")
 
 # Starting from esp-idf v5.3, the GPIO driver is moved to a separate component
 if("${IDF_VERSION_MAJOR}.${IDF_VERSION_MINOR}" VERSION_GREATER_EQUAL "5.3")
