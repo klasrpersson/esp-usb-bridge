@@ -120,6 +120,22 @@ Make sure to replace `target.cfg` with the actual target config file.
 
 Currently, the ESP USB bridge supports only USB-bulk transfers as a backend. The HID backend is not supported.
 
+## Extension IO
+
+The host can read, drive and measure spare GPIOs of the bridge, for example the ESP-Prog-2's
+extension header J2, while the serial bridge is in use. This is meant for test fixtures:
+pressing a button on the target, checking a supply voltage, or watching a signal. It uses
+vendor control requests on endpoint 0, so no USB interface is added. It is on by default
+in the ESP-Prog-2 configuration; elsewhere, enable it under *Extension IO over USB* in
+menuconfig and list the GPIOs. The Python library and command line are in [host/](host/README.md):
+
+```bash
+pip install -e "host[serial]"
+eub-io info
+eub-io output EXT5 0 --open-drain
+eub-io adc EXT6
+```
+
 ## Mass Storage Device
 
 A mass storage device will show up in the PC connected to the ESP USB bridge. This can be accessed as any other USB storage disk. Binaries built in [the UF2 format](https://github.com/microsoft/uf2) can be copied to this disk and the bridge MCU will flash the target MCU accordingly.

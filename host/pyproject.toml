@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "eub-io"
+version = "0.1.0"
+description = "Read and drive the extension pins of an ESP USB Bridge (e.g. ESP-Prog-2) over USB"
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.9"
+dependencies = ["pyusb>=1.2"]
+
+[project.optional-dependencies]
+serial = ["pyserial>=3.5"]  # ExtIO.open(port=...) and ExtIO.serial_port()
+test = ["pytest>=7"]
+
+[project.scripts]
+eub-io = "eub_io.__main__:main"
+
+[tool.setuptools]
+packages = ["eub_io"]

@@ -22,6 +22,7 @@
 #include "usb_defs.h"
 #include "usb_phy.h"
 #include "led_io.h"
+#include "ext_io.h"
 
 static const char *TAG = "bridge_main";
 
@@ -140,6 +141,14 @@ void tud_mount_cb(void)
 
     eub_vendord_start();
     debug_probe_register_activity_callback(debug_activity_callback);
+
+    ext_io_release_all();  // a new host session starts with every extension pin high impedance
+}
+
+void tud_umount_cb(void)
+{
+    ESP_LOGI(TAG, "Unmounted");
+    ext_io_release_all();
 }
 
 static void init_serial_no(void)
@@ -211,6 +220,24 @@ static void serial_rx_activity_callback(bool active)
     gpio_set_level(LED_TX, active ? LED_TX_ON : LED_TX_OFF);
 }
 
+// GPIOs the bridge drives or reads itself; the host may not use them as extension pins.
+static uint64_t bridge_gpio_mask(void)
+{
+    const int gpios[] = {
+        CONFIG_SERIAL_HANDLER_GPIO_BOOT, CONFIG_SERIAL_HANDLER_GPIO_RST,
+        CONFIG_SERIAL_HANDLER_GPIO_RXD, CONFIG_SERIAL_HANDLER_GPIO_TXD,
+        CONFIG_DEBUG_PROBE_GPIO_TDI, CONFIG_DEBUG_PROBE_GPIO_TDO,
+        CONFIG_DEBUG_PROBE_GPIO_TCK, CONFIG_DEBUG_PROBE_GPIO_TMS,
+        CONFIG_BRIDGE_GPIO_LED1, CONFIG_BRIDGE_GPIO_LED2, CONFIG_BRIDGE_GPIO_LED3,
+        19, 20,  // USB D- and D+ on ESP32-S2 and ESP32-S3
+    };
+    uint64_t mask = 0;
+    for (size_t i = 0; i < ARRAY_SIZE(gpios); i++) {
+        mask |= 1ULL << gpios[i];
+    }
+    return mask;
+}
+
 static void init_led_gpios(void)
 {
     gpio_config_t io_conf = {};
@@ -234,6 +261,11 @@ void app_main(void)
     init_led_gpios(); // Keep this at the beginning. LEDs are used for error reporting.
 
     init_serial_no();
+
+    esp_err_t ext_io_result = ext_io_init(bridge_gpio_mask());
+    if (ext_io_result != ESP_OK) {
+        ESP_LOGE(TAG, "Extension IO disabled: %s", esp_err_to_name(ext_io_result));
+    }
 
     ESP_ERROR_CHECK(eub_usb_phy_init());
 

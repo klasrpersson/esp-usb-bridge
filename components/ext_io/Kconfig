@@ -1,0 +1,21 @@
+menu "Extension IO over USB"
+
+    config EXT_IO_ENABLE
+        bool "Let the host read and drive spare GPIOs over USB"
+        default n
+        help
+            Adds vendor control requests (bRequest 0x50-0x57, on endpoint 0) with which the
+            host can configure, read and drive the GPIOs in EXT_IO_GPIOS, measure them with
+            the ADC and count edges on them. Meant for test fixtures. No USB endpoint or
+            interface is added. See host/ for a Python library.
+
+    config EXT_IO_GPIOS
+        string "GPIOs the host may use"
+        depends on EXT_IO_ENABLE
+        default ""
+        help
+            Comma-separated GPIO numbers, e.g. "2,1,9,11,10,12,14,13" for the ESP-Prog-2
+            extension header. GPIOs the bridge uses itself (UART, BOOT, RST, JTAG/SWD,
+            LEDs, USB) are refused at start-up, and the feature then stays off.
+
+endmenu

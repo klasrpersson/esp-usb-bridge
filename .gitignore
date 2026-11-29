@@ -3,3 +3,6 @@ managed_components/
 sdkconfig
 sdkconfig.old
 dependencies.lock
+__pycache__/
+*.egg-info/
+.pytest_cache/

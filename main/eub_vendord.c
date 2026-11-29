@@ -1,5 +1,5 @@
 /*
- * SPDX-FileCopyrightText: 2020-2025 Espressif Systems (Shanghai) CO LTD
+ * SPDX-FileCopyrightText: 2020-2026 Espressif Systems (Shanghai) CO LTD
  *
  * SPDX-License-Identifier: Apache-2.0
  */
@@ -15,6 +15,7 @@
 
 #include "eub_vendord.h"
 #include "debug_probe.h"
+#include "ext_io.h"
 #include "usb_defs.h"
 #include "util.h"
 
@@ -139,6 +140,19 @@ bool tud_vendor_control_xfer_cb(const uint8_t rhport, const uint8_t stage, tusb_
 
     switch (request->bmRequestType_bit.type) {
     case TUSB_REQ_TYPE_VENDOR:
+        // Extension IO requests are handled before the log below: test fixtures send many of them.
+        if (ext_io_is_request(request->bRequest)) {
+            const bool dir_in = request->bmRequestType_bit.direction == TUSB_DIR_IN;
+            const uint8_t *data;
+            uint16_t len;
+            if ((!dir_in && request->wLength != 0) ||
+                    !ext_io_handle_request(request->bRequest, dir_in, request->wValue, request->wIndex, &data, &len)) {
+                return false;
+            }
+            return dir_in ? tud_control_xfer(rhport, request, (void *)(uintptr_t)data, len)
+                   : tud_control_status(rhport, request);
+        }
+
         ESP_LOGI(TAG, "bRequest: (%d) wValue: (%d) wIndex: (%d)",
                  request->bRequest, request->wValue, request->wIndex);
 
